@@ -6,6 +6,7 @@
 #include <vector>
 #include <set>
 #include <algorithm>
+#include <unordered_set>
 
 using json = nlohmann::ordered_json;
 
@@ -134,12 +135,31 @@ static void diff_collect(const json* L, const json* R,
     if (A.type() != B.type()){
         // 类型不一致：左按结构展开，右作为摘要（或相反）
         if (A.is_object()){
+            // 打开大括号（左右各一行）
             mk(indent(pad) + keylabel(key) + "{",
-               indent(pad) + keylabel(key) + std::string("<") + B.type_name() + ">", Status::ERR);
-            for (auto& [k, v] : A.items())
-                diff_collect(&v, nullptr, pad+2, k, rows);
+            indent(pad) + keylabel(key) + "{", Status::NONE);
+
+            // 先按左侧(ours)的原始顺序遍历
+            std::unordered_set<std::string> seen;
+            seen.reserve(A.size() * 2);
+
+            for (auto& [k, va] : A.items()) {
+                const json* rb = B.contains(k) ? &B.at(k) : nullptr;
+                diff_collect(&va, rb, pad+2, k, rows);
+                seen.insert(k);
+            }
+
+            // 再把右侧(golden)独有的键，按右侧自己的顺序补上
+            for (auto& [k, vb] : B.items()) {
+                if (!seen.count(k)) {
+                    diff_collect(nullptr, &vb, pad+2, k, rows);
+                }
+            }
+
+            // 关闭大括号
             mk(indent(pad) + "}", indent(pad) + "}", Status::NONE);
-        } else if (A.is_array()){
+            return;
+        }else if (A.is_array()){
             mk(indent(pad) + keylabel(key) + "[",
                indent(pad) + keylabel(key) + std::string("<") + B.type_name() + ">", Status::ERR);
             for (size_t i=0;i<A.size();++i)
@@ -173,19 +193,25 @@ static void diff_collect(const json* L, const json* R,
         mk(indent(pad) + "]", indent(pad) + "]", Status::NONE);
         return;
     }
-
+    
     if (A.is_object()){
         mk(indent(pad) + keylabel(key) + "{",
-           indent(pad) + keylabel(key) + "{", Status::NONE);
+        indent(pad) + keylabel(key) + "{", Status::NONE);
 
-        std::set<std::string> keys;
-        for (auto& [k,_]: A.items()) keys.insert(k);
-        for (auto& [k,_]: B.items()) keys.insert(k);
+        // 先按左侧(ours)原始顺序
+        std::unordered_set<std::string> seen;
+        seen.reserve(A.size() * 2);
 
-        for (auto& k : keys){
-            const json* a = A.contains(k)? &A.at(k) : nullptr;
-            const json* b = B.contains(k)? &B.at(k) : nullptr;
-            diff_collect(a, b, pad+2, k, rows);
+        for (auto& [k, va] : A.items()) {
+            const json* rb = B.contains(k) ? &B.at(k) : nullptr;
+            diff_collect(&va, rb, pad+2, k, rows);
+            seen.insert(k);
+        }
+        // 再补右侧(golden)独有键，按右侧自己的原始顺序
+        for (auto& [k, vb] : B.items()) {
+            if (!seen.count(k)) {
+                diff_collect(nullptr, &vb, pad+2, k, rows);
+            }
         }
 
         mk(indent(pad) + "}", indent(pad) + "}", Status::NONE);

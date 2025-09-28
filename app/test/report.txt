@@ -1,13 +1,27 @@
 OURS (Left)                                               GOLDEN (Right)                                            RESULT
 ----------------------------------------------------------------------------------------------------------------------
 {                                                         {                                                         
-  "debug": {                                                "debug": <missing>                                      E
-    "level": "info"                                           "level": <missing>                                    E
+  "meta": {                                                 "meta": {                                               
+    "version": "1.2.0"                                        "version": "1.2.1"                                    ×
+    "time_ms": 1234                                           "time_ms": 1240                                       ×
+    "tags": [                                                 "tags": [                                             E
+      [0]: "baseline"                                           [0]: "nightly"                                      ×
+      [1]: "nightly"                                            [1]: "baseline"                                     ×
+      [2]: <missing>                                            [2]: "lts"                                          E
+    ]                                                         ]                                                     
+    "enabled": true                                           "enabled": true                                       √
   }                                                         }                                                       
-  "extra": null                                             "extra": <object>                                       E
+  "model": {                                                "model": {                                              
+    "name": "resnet50"                                        "name": "resnet50"                                    √
+    "params": {                                               "params": {                                           
+      "layers": 50                                              "layers": 50                                        √
+      "fp16": true                                              "fp16": true                                        √
+      "threshold": 0.75                                         "threshold": 0.8                                    ×
+      "quantized": <missing>                                    "quantized": false                                  E
+    }                                                         }                                                     
+  }                                                         }                                                       
   "inputs": [                                               "inputs": [                                             
     [0]: {                                                    [0]: {                                                
-      "checksum": "abc"                                         "checksum": "abc"                                   √
       "id": "img_001"                                           "id": "img_001"                                     √
       "shape": [                                                "shape": [                                          
         [0]: 1                                                    [0]: 1                                            √
@@ -15,9 +29,9 @@ OURS (Left)                                               GOLDEN (Right)        
         [2]: 224                                                  [2]: 224                                          √
         [3]: 224                                                  [3]: 224                                          √
       ]                                                         ]                                                   
+      "checksum": "abc"                                         "checksum": "abc"                                   √
     }                                                         }                                                     
     [1]: {                                                    [1]: {                                                
-      "checksum": "def"                                         "checksum": "def"                                   √
       "id": "img_002"                                           "id": "img_002"                                     √
       "shape": [                                                "shape": [                                          
         [0]: 1                                                    [0]: 1                                            √
@@ -25,36 +39,9 @@ OURS (Left)                                               GOLDEN (Right)        
         [2]: 224                                                  [2]: 256                                          ×
         [3]: 224                                                  [3]: 256                                          ×
       ]                                                         ]                                                   
+      "checksum": "def"                                         "checksum": "def"                                   √
     }                                                         }                                                     
   ]                                                         ]                                                       
-  "meta": {                                                 "meta": {                                               
-    "enabled": true                                           "enabled": true                                       √
-    "tags": [                                                 "tags": [                                             E
-      [0]: "baseline"                                           [0]: "nightly"                                      ×
-      [1]: "nightly"                                            [1]: "baseline"                                     ×
-      [2]: <missing>                                            [2]: "lts"                                          E
-    ]                                                         ]                                                     
-    "time_ms": 1234                                           "time_ms": 1240                                       ×
-    "version": "1.2.0"                                        "version": "1.2.1"                                    ×
-  }                                                         }                                                       
-  "metrics": {                                              "metrics": {                                            
-    "fps": 80.5                                               "fps": <missing>                                      E
-    "latency_ms": 12.34                                       "latency_ms": 13.0                                    ×
-    "memory": {                                               "memory": {                                           
-      "peak_mb": 768                                            "peak_mb": 768                                      √
-      "rss_mb": 512                                             "rss_mb": 520                                       ×
-    }                                                         }                                                     
-  }                                                         }                                                       
-  "model": {                                                "model": {                                              
-    "name": "resnet50"                                        "name": "resnet50"                                    √
-    "params": {                                               "params": {                                           
-      "fp16": true                                              "fp16": true                                        √
-      "layers": 50                                              "layers": 50                                        √
-      "quantized": <missing>                                    "quantized": false                                  E
-      "threshold": 0.75                                         "threshold": 0.8                                    ×
-    }                                                         }                                                     
-  }                                                         }                                                       
-  "notes": <missing>                                        "notes": "stable run"                                   E
   "outputs": {                                              "outputs": {                                            
     "top1": {                                                 "top1": {                                             
       "label": "cat"                                            "label": "cat"                                      √
@@ -83,4 +70,17 @@ OURS (Left)                                               GOLDEN (Right)        
       }                                                         }                                                   
     ]                                                         ]                                                     
   }                                                         }                                                       
+  "metrics": {                                              "metrics": {                                            
+    "latency_ms": 12.34                                       "latency_ms": 13.0                                    ×
+    "fps": 80.5                                               "fps": <missing>                                      E
+    "memory": {                                               "memory": {                                           
+      "rss_mb": 512                                             "rss_mb": 520                                       ×
+      "peak_mb": 768                                            "peak_mb": 768                                      √
+    }                                                         }                                                     
+  }                                                         }                                                       
+  "extra": null                                             "extra": <object>                                       E
+  "debug": {                                                "debug": <missing>                                      E
+    "level": "info"                                           "level": <missing>                                    E
+  }                                                         }                                                       
+  "notes": <missing>                                        "notes": "stable run"                                   E
 }                                                         }                                                         
