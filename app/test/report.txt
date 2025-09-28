@@ -1,0 +1,86 @@
+OURS (Left)                                               GOLDEN (Right)                                            RESULT
+----------------------------------------------------------------------------------------------------------------------
+{                                                         {                                                         
+  "debug": {                                                "debug": <missing>                                      E
+    "level": "info"                                           "level": <missing>                                    E
+  }                                                         }                                                       
+  "extra": null                                             "extra": <object>                                       E
+  "inputs": [                                               "inputs": [                                             
+    [0]: {                                                    [0]: {                                                
+      "checksum": "abc"                                         "checksum": "abc"                                   √
+      "id": "img_001"                                           "id": "img_001"                                     √
+      "shape": [                                                "shape": [                                          
+        [0]: 1                                                    [0]: 1                                            √
+        [1]: 3                                                    [1]: 3                                            √
+        [2]: 224                                                  [2]: 224                                          √
+        [3]: 224                                                  [3]: 224                                          √
+      ]                                                         ]                                                   
+    }                                                         }                                                     
+    [1]: {                                                    [1]: {                                                
+      "checksum": "def"                                         "checksum": "def"                                   √
+      "id": "img_002"                                           "id": "img_002"                                     √
+      "shape": [                                                "shape": [                                          
+        [0]: 1                                                    [0]: 1                                            √
+        [1]: 3                                                    [1]: 3                                            √
+        [2]: 224                                                  [2]: 256                                          ×
+        [3]: 224                                                  [3]: 256                                          ×
+      ]                                                         ]                                                   
+    }                                                         }                                                     
+  ]                                                         ]                                                       
+  "meta": {                                                 "meta": {                                               
+    "enabled": true                                           "enabled": true                                       √
+    "tags": [                                                 "tags": [                                             E
+      [0]: "baseline"                                           [0]: "nightly"                                      ×
+      [1]: "nightly"                                            [1]: "baseline"                                     ×
+      [2]: <missing>                                            [2]: "lts"                                          E
+    ]                                                         ]                                                     
+    "time_ms": 1234                                           "time_ms": 1240                                       ×
+    "version": "1.2.0"                                        "version": "1.2.1"                                    ×
+  }                                                         }                                                       
+  "metrics": {                                              "metrics": {                                            
+    "fps": 80.5                                               "fps": <missing>                                      E
+    "latency_ms": 12.34                                       "latency_ms": 13.0                                    ×
+    "memory": {                                               "memory": {                                           
+      "peak_mb": 768                                            "peak_mb": 768                                      √
+      "rss_mb": 512                                             "rss_mb": 520                                       ×
+    }                                                         }                                                     
+  }                                                         }                                                       
+  "model": {                                                "model": {                                              
+    "name": "resnet50"                                        "name": "resnet50"                                    √
+    "params": {                                               "params": {                                           
+      "fp16": true                                              "fp16": true                                        √
+      "layers": 50                                              "layers": 50                                        √
+      "quantized": <missing>                                    "quantized": false                                  E
+      "threshold": 0.75                                         "threshold": 0.8                                    ×
+    }                                                         }                                                     
+  }                                                         }                                                       
+  "notes": <missing>                                        "notes": "stable run"                                   E
+  "outputs": {                                              "outputs": {                                            
+    "top1": {                                                 "top1": {                                             
+      "label": "cat"                                            "label": "cat"                                      √
+      "prob": 0.9123                                            "prob": 0.91                                        ×
+    }                                                         }                                                     
+    "top5": [                                                 "top5": [                                             E
+      [0]: {                                                    [0]: {                                              
+        "label": "cat"                                            "label": "cat"                                    √
+        "prob": 0.9123                                            "prob": 0.91                                      ×
+      }                                                         }                                                   
+      [1]: {                                                    [1]: {                                              
+        "label": "lynx"                                           "label": "lynx"                                   √
+        "prob": 0.0321                                            "prob": 0.033                                     ×
+      }                                                         }                                                   
+      [2]: {                                                    [2]: {                                              
+        "label": "dog"                                            "label": "fox"                                    ×
+        "prob": 0.021                                             "prob": 0.012                                     ×
+      }                                                         }                                                   
+      [3]: {                                                    [3]: {                                              
+        "label": "fox"                                            "label": "dog"                                    ×
+        "prob": 0.012                                             "prob": 0.021                                     ×
+      }                                                         }                                                   
+      [4]: {                                                    [4]: <missing>                                      E
+        "label": "wolf"                                           "label": <missing>                                E
+        "prob": 0.01                                              "prob": <missing>                                 E
+      }                                                         }                                                   
+    ]                                                         ]                                                     
+  }                                                         }                                                       
+}                                                         }                                                         
